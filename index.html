@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>OBJECTIF X</title>
+<style>
+:root{--purple:#8065d8;--pink:#d77fba;--ink:#28243a;--muted:#888397;--line:#ece9f2;--bg:#f8f7fb;--green:#16885e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.65}
+.container{max-width:680px;margin:auto;padding:15px 14px 42px}
+header{text-align:center;padding:22px 0 10px}
+.logo{font-size:32px;font-weight:900;letter-spacing:3px;background:linear-gradient(100deg,#8065d8,#d77fba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-size:13px;color:var(--muted)}
+.language{display:flex;justify-content:center;gap:7px;margin:15px 0}
+.language button,.country{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--ink);font-size:13px}
+.language button.active{background:var(--ink);color:white}
+.section{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px}
+h2{font-size:16px;margin:0 0 4px}
+.help{font-size:12px;color:var(--muted);margin:0 0 14px}
+.field{margin:11px 0}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+input,select{width:100%;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--purple)}
+input::placeholder{color:#aaa5b4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row-item{display:grid;grid-template-columns:minmax(0,1fr) 112px 36px;gap:7px;align-items:center;margin:9px 0}
+.remove{border:0;background:#fff0f1;color:#c44;border-radius:9px;height:43px;font-size:20px;cursor:pointer}
+.add{width:100%;padding:10px;border:1px dashed var(--purple);background:#f7f3ff;color:#7153bd;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}
+.total{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px;font-size:13px}
+.small,.notice{font-size:11px;color:var(--muted)}
+.final-result{position:relative;overflow:hidden;text-align:center;color:white;border-radius:25px;padding:24px 17px 21px;margin:17px 0;background:linear-gradient(145deg,#19162f 0%,#45346f 52%,#9365a9 100%);box-shadow:0 15px 35px rgba(61,43,104,.22)}
+.final-result:before,.final-result:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.final-result:before{width:230px;height:230px;top:-120px;right:-65px}.final-result:after{width:180px;height:180px;bottom:-110px;left:-45px}
+.final-result>*{position:relative;z-index:1}
+.result-kicker{font-size:12px;color:#e2d8f4}.result-goal{font-size:20px;font-weight:bold;margin:5px 0 15px}
+.result-main-label{font-size:13px;color:#e3d9f1}.result-main{font-size:clamp(29px,8vw,42px);font-weight:900;margin:2px 0;line-height:1.3;overflow-wrap:anywhere}
+.result-date{font-size:18px;font-weight:bold;margin:5px 0 13px}
+.progress-track{height:11px;background:rgba(255,255,255,.2);border-radius:30px;overflow:hidden;margin:12px 0 5px}
+.progress-fill{height:100%;width:0%;border-radius:30px;background:linear-gradient(90deg,#f5d8a6,#fff);transition:width .3s}
+.progress-text{font-size:12px;color:#eee5f6}
+.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:11px 6px}
+.stat span{display:block;font-size:11px;color:#e5dced}.stat strong{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+.result-foot{font-size:11px;color:#e5dced;margin-top:14px}
+.track-card{background:#f7f4fc;border:1px solid #eae2f6;padding:12px;border-radius:13px;margin-top:10px}
+.primary{width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(100deg,#8065d8,#a46bb7);color:white;font-weight:bold;font-size:14px;cursor:pointer;margin-top:8px}
+.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.history-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.history-actions{display:flex;gap:6px;margin-top:7px}
+.history-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11px;color:var(--ink)}
+.history-edit{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.simulation{background:linear-gradient(135deg,#f8f3ff,#fff4f8);border:1px solid #eadcf5;border-radius:15px;padding:14px;margin-top:10px}
+.sim-number{font-size:22px;font-weight:bold;color:#805dc2}
+.slider{padding:0;border:0;accent-color:var(--purple)}
+.notice{margin-top:8px}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:23px}
+@media(max-width:420px){.container{padding:11px}.section{padding:13px}.row-item{grid-template-columns:minmax(0,1fr) 92px 34px}.logo{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div class="logo">OBJECTIF X</div><div class="tagline" id="tagline"></div></header>
+<div class="language">
+<button type="button" data-lang="ar" class="active">العربية</button>
+<button type="button" data-lang="fr">Français</button>
+<button type="button" data-lang="en">English</button>
+</div>
+
+<section class="section">
+<h2 data-t="countryTitle"></h2><p class="help" data-t="countryHelp"></p>
+<select id="country">
+<option value="MA">🇲🇦 المغرب — MAD</option><option value="SA">🇸🇦 السعودية — SAR</option><option value="AE">🇦🇪 الإمارات — AED</option>
+<option value="FR">🇪🇺 منطقة اليورو — EUR</option><option value="TR">🇹🇷 تركيا — TRY</option><option value="US">🇺🇸 الولايات المتحدة — USD</option>
+<option value="GB">🇬🇧 المملكة المتحدة — GBP</option><option value="CA">🇨🇦 كندا — CAD</option><option value="CH">🇨🇭 سويسرا — CHF</option>
+</select><p class="notice" data-t="currencyNote"></p>
+</section>
+
+<section class="section">
+<h2 data-t="goalTitle"></h2><p class="help" data-t="goalHelp"></p>
+<div class="field"><label data-t="goalName"></label><input id="goalName" data-ph="goalPH"></div>
+<div class="grid2">
+<div class="field"><label data-t="goalAmount"></label><input id="goalAmount" type="number" min="0" data-ph="amountPH"></div>
+<div class="field"><label data-t="saved"></label><input id="saved" type="number" min="0" data-ph="amountPH"></div>
+</div>
+<div class="field"><label data-t="startDate"></label><input id="startDate" type="date"></div>
+</section>
+
+<section class="section">
+<h2 data-t="incomeTitle"></h2><p class="help" data-t="incomeHelp"></p>
+<div class="field"><label data-t="salary"></label><input id="salary" type="number" min="0" data-ph="amountPH"></div>
+<label data-t="otherIncome"></label><div id="incomeRows"></div><button class="add" data-add="income" data-t="addIncome"></button>
+<div class="total"><span data-t="totalIncome"></span><strong id="incomeTotal">—</strong></div>
+</section>
+
+<section class="section">
+<h2 data-t="expenseTitle"></h2><p class="help" data-t="expenseHelp"></p>
+<div id="monthlyRows"></div><button class="add" data-add="monthly" data-t="addExpense"></button>
+<div class="total"><span data-t="expenseTotal"></span><strong id="expenseTotal">—</strong></div>
+</section>
+
+<section class="section">
+<h2 data-t="investmentTitle"></h2><p class="help" data-t="investmentHelp"></p>
+<div id="investmentRows"></div><button class="add" data-add="investment" data-t="addInvestment"></button>
+<div class="total"><span data-t="investmentTotal"></span><strong id="investmentTotal">—</strong></div>
+</section>
+
+<section class="section">
+<h2 data-t="annualTitle"></h2><p class="help" data-t="annualHelp"></p>
+<div id="annualRows"></div><button class="add" data-add="annual" data-t="addAnnual"></button>
+<div class="total"><span data-t="annualMonthlyTotal"></span><strong id="annualMonthlyTotal">—</strong></div>
+<div class="total"><span data-t="annualTotal"></span><strong id="annualTotal">—</strong></div>
+<p class="notice" data-t="annualNote"></p>
+</section>
+
+<section class="final-result">
+<div class="result-kicker" data-t="finalKicker"></div><div class="result-goal" id="resultGoal">—</div>
+<div class="result-main-label" data-t="expectedDate"></div><div class="result-date" id="expectedDate">—</div>
+<div class="result-main-label" data-t="leftAmount"></div><div class="result-main" id="resultLeft">—</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-text" id="progressText">0%</div>
+<div class="result-stats">
+<div class="stat"><span data-t="currentSavings"></span><strong id="resultSaved">—</strong></div>
+<div class="stat"><span data-t="monthlySaving"></span><strong id="resultMonthly">—</strong></div>
+<div class="stat"><span data-t="elapsed"></span><strong id="elapsed">—</strong></div>
+<div class="stat"><span data-t="remainingTime"></span><strong id="remainingTime">—</strong></div>
+</div><div class="result-foot" id="resultMessage"></div>
+</section>
+
+<section class="section">
+<h2 data-t="trackingTitle"></h2><p class="help" data-t="trackingHelp"></p>
+<div class="track-card"><label data-t="addSaving"></label><input id="monthlyAddition" type="number" min="0" data-ph="amountPH">
+<button class="primary" id="addSavingBtn" data-t="saveMonth"></button><div class="notice" data-t="trackingNote"></div></div>
+<div class="total"><span data-t="totalAdded"></span><strong id="totalAdded">—</strong></div>
+<div id="history"></div>
+</section>
+
+<section class="section">
+<h2 data-t="accelTitle"></h2><p class="help" data-t="accelHelp"></p>
+<div class="simulation"><label data-t="extraLabel"></label><div class="sim-number" id="extraValue">0</div>
+<input id="extraSlider" class="slider" type="range" min="0" max="10000" step="100" value="0">
+<div class="total"><span data-t="newSaving"></span><strong id="newSaving">—</strong></div>
+<div class="total"><span data-t="newDate"></span><strong id="newDate">—</strong></div>
+<div class="total"><span data-t="timeSaved"></span><strong id="timeSaved">—</strong></div></div>
+<p class="notice" data-t="simNote"></p>
+</section>
+<div class="footer">OBJECTIF X · Plan your future</div>
+</div>
+
+<script>
+const T={
+ar:{
+tag:"خطّط اليوم، وقرّب لهدفك كل شهر",countryTitle:"البلد والعملة",countryHelp:"اختار البلد باش تتحدد العملة المناسبة.",currencyNote:"تغيير العملة يغيّر الرمز والتنسيق فقط، ولا يحوّل المبالغ بسعر الصرف.",
+goalTitle:"1. الهدف ديالك",goalHelp:"شنو بغيتي تحقق؟ وشنو المبلغ اللي محتاج؟",goalName:"اسم الهدف",goalPH:"مثال: منزل، سيارة، سفر، مشروع...",goalAmount:"المبلغ المطلوب",saved:"المدخرات الحالية",startDate:"تاريخ بداية الخطة",
+incomeTitle:"2. الدخل الشهري",incomeHelp:"دخل الراتب وأي مداخيل أخرى كتوصلك كل شهر.",salary:"الراتب الشهري",otherIncome:"مصادر دخل أخرى",addIncome:"+ إضافة مصدر دخل آخر",totalIncome:"مجموع الدخل الشهري",
+expenseTitle:"3. المصاريف الشهرية",expenseHelp:"دخل المصاريف الشهرية، وتقدر تزيد أو تحيد أي خانة.",addExpense:"+ إضافة مصروف آخر",expenseTotal:"مجموع المصاريف الشهرية",
+investmentTitle:"4. الاستثمار في مشروع",investmentHelp:"خصص مبلغاً شهرياً للاستثمار أو التكوين أو مشروعك.",addInvestment:"+ إضافة استثمار",investmentTotal:"مجموع الاستثمار الشهري",
+annualTitle:"5. المصاريف الاستثنائية",annualHelp:"دخل المبلغ الشهري اللي كتخصص لكل مصروف استثنائي.",addAnnual:"+ إضافة مصروف استثنائي",annualMonthlyTotal:"مجموعها الشهري",annualTotal:"المجموع السنوي المتوقع",annualNote:"المجموع السنوي كيتحسب تلقائياً: مجموع المبالغ الشهرية × 12.",
+finalKicker:"خطتك نحو هدفك",expectedDate:"التاريخ المتوقع لتحقيق هدفك",leftAmount:"المبلغ المتبقي",currentSavings:"مدخراتك الحالية",monthlySaving:"المتاح للادخار شهرياً",elapsed:"المدة منذ البداية",remainingTime:"المدة المتبقية",
+trackingTitle:"6. تتبع تقدمك كل شهر",trackingHelp:"كل شهر، سجل المبلغ اللي زدتي فعلياً للمدخرات ديالك.",addSaving:"المبلغ اللي زدتي هاد الشهر",saveMonth:"+ تسجيل الادخار ديال هاد الشهر",trackingNote:"المبلغ المسجل كيتزاد للمدخرات الحالية وكيبقى محفوظ فهاد الجهاز.",totalAdded:"مجموع المبالغ المسجلة",edit:"تعديل",delete:"حذف",saveEdit:"حفظ التعديل",cancel:"إلغاء",date:"التاريخ",emptyHistory:"مازال ما سجلتي حتى ادخار.",confirmDelete:"واش متأكد بغيتي تحذف هاد العملية؟",
+accelTitle:"7. بغيت توصل لهدفك بسرعة أكثر؟",accelHelp:"جرب تشوف تأثير دخل شهري إضافي على موعد تحقيق هدفك. هادي غير محاكاة.",extraLabel:"دخل إضافي شهري افتراضي",newSaving:"الادخار الشهري بعد الزيادة",newDate:"موعد تحقيق الهدف الجديد",timeSaved:"المدة اللي ربحتي",simNote:"الدخل الإضافي هنا افتراضي فقط، وما كيتزادش للدخل الحقيقي أو سجل المدخرات.",
+namePH:"اسم المصدر أو المصروف",amountPH:"المبلغ",remove:"حذف",personal:"مصاريف شخصية",personalEx:"الملابس، الأكل خارج المنزل، التنقل، الهاتف، العناية الشخصية",home:"مصاريف المنزل",homeEx:"المواد الغذائية، الماء، الكهرباء، الإنترنت، الكراء، الغاز",invest:"استثمار",investEx:"معدات، إعلانات، تكوين، أدوات العمل",annual:"مصروف استثنائي",annualEx:"العيد، السفر، إصلاحات، شراء جهاز",
+noGoal:"دخل مبلغ الهدف باش نحسبو الخطة.",noSaving:"ما كاينش مبلغ متاح للادخار شهرياً.",complete:"مبروك! وصلتي لهدفك 🎉",negative:"المصاريف أكثر من الدخل. راجع الميزانية.",start:"دخل معلوماتك باش تكتشف خطتك.",months:"شهر",years:"سنة",monthWord:"شهر",yearWord:"سنة",none:"—",goalDefault:"هدفك المالي",percent:"من الهدف تحقق",savedMessage:"تسجل الادخار بنجاح.",dateRequired:"دخل مبلغ صحيح أكبر من صفر.",noDate:"—",noEstimate:"زيد مبلغ الادخار الشهري باش نحسبو التاريخ.",elapsedZero:"لم تبدأ بعد"
+},
+fr:{
+tag:"Planifiez aujourd'hui, avancez chaque mois vers votre objectif",countryTitle:"Pays et devise",countryHelp:"Choisissez votre pays pour définir la devise.",currencyNote:"Le changement de devise modifie uniquement le symbole et le format, sans conversion des montants.",
+goalTitle:"1. Votre objectif",goalHelp:"Que souhaitez-vous réaliser et de quel montant avez-vous besoin ?",goalName:"Nom de l'objectif",goalPH:"Ex. : maison, voiture, voyage, projet...",goalAmount:"Montant souhaité",saved:"Épargne actuelle",startDate:"Date de début du plan",
+incomeTitle:"2. Revenus mensuels",incomeHelp:"Saisissez votre salaire et vos autres revenus mensuels.",salary:"Salaire mensuel",otherIncome:"Autres sources de revenus",addIncome:"+ Ajouter une source de revenu",totalIncome:"Total des revenus mensuels",
+expenseTitle:"3. Dépenses mensuelles",expenseHelp:"Saisissez vos dépenses. Ajoutez ou supprimez des lignes.",addExpense:"+ Ajouter une dépense",expenseTotal:"Total des dépenses mensuelles",
+investmentTitle:"4. Investissement dans un projet",investmentHelp:"Prévoyez un montant mensuel pour un investissement ou une formation.",addInvestment:"+ Ajouter un investissement",investmentTotal:"Total des investissements mensuels",
+annualTitle:"5. Dépenses exceptionnelles",annualHelp:"Saisissez le montant mensuel prévu pour chaque dépense exceptionnelle.",addAnnual:"+ Ajouter une dépense exceptionnelle",annualMonthlyTotal:"Total mensuel",annualTotal:"Total annuel estimé",annualNote:"Le total annuel est calculé automatiquement : total mensuel × 12.",
+finalKicker:"Votre parcours vers votre objectif",expectedDate:"Date estimée pour atteindre votre objectif",leftAmount:"Montant restant",currentSavings:"Épargne actuelle",monthlySaving:"Montant disponible à épargner par mois",elapsed:"Temps écoulé depuis le début",remainingTime:"Temps restant",
+trackingTitle:"6. Suivez votre progression chaque mois",trackingHelp:"Enregistrez chaque mois le montant réellement ajouté à votre épargne.",addSaving:"Montant ajouté ce mois",saveMonth:"+ Enregistrer l'épargne du mois",trackingNote:"Le montant enregistré est ajouté à votre épargne et conservé sur cet appareil.",totalAdded:"Total des montants enregistrés",edit:"Modifier",delete:"Supprimer",saveEdit:"Enregistrer",cancel:"Annuler",date:"Date",emptyHistory:"Aucune épargne enregistrée pour le moment.",confirmDelete:"Voulez-vous supprimer cette opération ?",
+accelTitle:"7. Atteindre votre objectif plus rapidement ?",accelHelp:"Simulez l'effet d'un revenu mensuel supplémentaire sur la date estimée.",extraLabel:"Revenu mensuel supplémentaire simulé",newSaving:"Épargne mensuelle après ajout",newDate:"Nouvelle date estimée",timeSaved:"Temps gagné",simNote:"Ce revenu est fictif : il n'est ajouté ni aux revenus réels ni à l'historique d'épargne.",
+namePH:"Nom de la source ou de la dépense",amountPH:"Montant",remove:"Supprimer",personal:"Dépenses personnelles",personalEx:"Vêtements, repas à l'extérieur, transport, téléphone, soins",home:"Dépenses du foyer",homeEx:"Courses, eau, électricité, internet, loyer, gaz",invest:"Investissement",investEx:"Matériel, publicité, formation, outils de travail",annual:"Dépense exceptionnelle",annualEx:"Fêtes, voyage, réparations, achat d'un appareil",
+noGoal:"Saisissez le montant de votre objectif.",noSaving:"Aucune épargne mensuelle disponible.",complete:"Félicitations ! Objectif atteint 🎉",negative:"Les dépenses dépassent les revenus. Vérifiez votre budget.",start:"Saisissez vos informations pour découvrir votre plan.",months:"mois",years:"an",monthWord:"mois",yearWord:"ans",none:"—",goalDefault:"Votre objectif",percent:"de l'objectif atteint",savedMessage:"Épargne enregistrée.",dateRequired:"Saisissez un montant supérieur à zéro.",noDate:"—",noEstimate:"Ajoutez une épargne mensuelle pour estimer la date.",elapsedZero:"Pas encore commencé"
+},
+en:{
+tag:"Plan today. Get closer to your goal every month.",countryTitle:"Country and currency",countryHelp:"Choose your country to set the currency.",currencyNote:"Changing currency changes the symbol and format only. It does not convert the amounts.",
+goalTitle:"1. Your goal",goalHelp:"What do you want to achieve, and how much do you need?",goalName:"Goal name",goalPH:"e.g. home, car, travel, project...",goalAmount:"Target amount",saved:"Current savings",startDate:"Plan start date",
+incomeTitle:"2. Monthly income",incomeHelp:"Enter your salary and any other monthly income.",salary:"Monthly salary",otherIncome:"Other income sources",addIncome:"+ Add another income source",totalIncome:"Total monthly income",
+expenseTitle:"3. Monthly expenses",expenseHelp:"Enter your expenses. Add or remove rows as needed.",addExpense:"+ Add another expense",expenseTotal:"Total monthly expenses",
+investmentTitle:"4. Project investment",investmentHelp:"Set aside a monthly amount for an investment or training.",addInvestment:"+ Add investment",investmentTotal:"Total monthly investments",
+annualTitle:"5. Exceptional expenses",annualHelp:"Enter the monthly amount you set aside for each exceptional expense.",addAnnual:"+ Add exceptional expense",annualMonthlyTotal:"Monthly total",annualTotal:"Estimated annual total",annualNote:"The annual total is calculated automatically: monthly total × 12.",
+finalKicker:"Your journey towards your goal",expectedDate:"Estimated date to reach your goal",leftAmount:"Amount remaining",currentSavings:"Your current savings",monthlySaving:"Available to save each month",elapsed:"Time since plan started",remainingTime:"Time remaining",
+trackingTitle:"6. Track your progress every month",trackingHelp:"Each month, record the amount you actually added to your savings.",addSaving:"Amount added this month",saveMonth:"+ Record this month's savings",trackingNote:"Recorded amounts are added to your savings and stored on this device.",totalAdded:"Total recorded savings",edit:"Edit",delete:"Delete",saveEdit:"Save changes",cancel:"Cancel",date:"Date",emptyHistory:"No savings recorded yet.",confirmDelete:"Are you sure you want to delete this entry?",
+accelTitle:"7. Reach your goal faster?",accelHelp:"See how an additional monthly income could change your estimated date. Simulation only.",extraLabel:"Simulated extra monthly income",newSaving:"Monthly savings after increase",newDate:"New estimated date",timeSaved:"Time saved",simNote:"This income is hypothetical only. It is not added to your real income or savings history.",
+namePH:"Source or expense name",amountPH:"Amount",remove:"Remove",personal:"Personal expenses",personalEx:"Clothing, eating out,
