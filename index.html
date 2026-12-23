@@ -2,187 +2,324 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17152b">
-<title>OBJECTIF X</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152f">
+<title>OBJECTIF X | خطتك نحو هدفك</title>
 <style>
-:root{--purple:#8065d8;--pink:#d77fba;--ink:#28243a;--muted:#888397;--line:#ece9f2;--bg:#f8f7fb;--green:#16885e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.65}
-.container{max-width:680px;margin:auto;padding:15px 14px 42px}
-header{text-align:center;padding:22px 0 10px}
-.logo{font-size:32px;font-weight:900;letter-spacing:3px;background:linear-gradient(100deg,#8065d8,#d77fba);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-size:13px;color:var(--muted)}
-.language{display:flex;justify-content:center;gap:7px;margin:15px 0}
-.language button,.country{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--ink);font-size:13px}
-.language button.active{background:var(--ink);color:white}
-.section{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px}
-h2{font-size:16px;margin:0 0 4px}
-.help{font-size:12px;color:var(--muted);margin:0 0 14px}
-.field{margin:11px 0}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
-input,select{width:100%;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;font:inherit;font-size:14px;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--purple)}
-input::placeholder{color:#aaa5b4}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row-item{display:grid;grid-template-columns:minmax(0,1fr) 112px 36px;gap:7px;align-items:center;margin:9px 0}
-.remove{border:0;background:#fff0f1;color:#c44;border-radius:9px;height:43px;font-size:20px;cursor:pointer}
-.add{width:100%;padding:10px;border:1px dashed var(--purple);background:#f7f3ff;color:#7153bd;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}
-.total{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:12px;font-size:13px}
-.small,.notice{font-size:11px;color:var(--muted)}
-.final-result{position:relative;overflow:hidden;text-align:center;color:white;border-radius:25px;padding:24px 17px 21px;margin:17px 0;background:linear-gradient(145deg,#19162f 0%,#45346f 52%,#9365a9 100%);box-shadow:0 15px 35px rgba(61,43,104,.22)}
-.final-result:before,.final-result:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
-.final-result:before{width:230px;height:230px;top:-120px;right:-65px}.final-result:after{width:180px;height:180px;bottom:-110px;left:-45px}
-.final-result>*{position:relative;z-index:1}
-.result-kicker{font-size:12px;color:#e2d8f4}.result-goal{font-size:20px;font-weight:bold;margin:5px 0 15px}
-.result-main-label{font-size:13px;color:#e3d9f1}.result-main{font-size:clamp(29px,8vw,42px);font-weight:900;margin:2px 0;line-height:1.3;overflow-wrap:anywhere}
-.result-date{font-size:18px;font-weight:bold;margin:5px 0 13px}
-.progress-track{height:11px;background:rgba(255,255,255,.2);border-radius:30px;overflow:hidden;margin:12px 0 5px}
-.progress-fill{height:100%;width:0%;border-radius:30px;background:linear-gradient(90deg,#f5d8a6,#fff);transition:width .3s}
-.progress-text{font-size:12px;color:#eee5f6}
-.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
-.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:11px 6px}
-.stat span{display:block;font-size:11px;color:#e5dced}.stat strong{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
-.result-foot{font-size:11px;color:#e5dced;margin-top:14px}
-.track-card{background:#f7f4fc;border:1px solid #eae2f6;padding:12px;border-radius:13px;margin-top:10px}
-.primary{width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(100deg,#8065d8,#a46bb7);color:white;font-weight:bold;font-size:14px;cursor:pointer;margin-top:8px}
-.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
-.history-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.history-actions{display:flex;gap:6px;margin-top:7px}
-.history-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:11px;color:var(--ink)}
-.history-edit{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
-.simulation{background:linear-gradient(135deg,#f8f3ff,#fff4f8);border:1px solid #eadcf5;border-radius:15px;padding:14px;margin-top:10px}
-.sim-number{font-size:22px;font-weight:bold;color:#805dc2}
-.slider{padding:0;border:0;accent-color:var(--purple)}
-.notice{margin-top:8px}
-.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:23px}
-@media(max-width:420px){.container{padding:11px}.section{padding:13px}.row-item{grid-template-columns:minmax(0,1fr) 92px 34px}.logo{font-size:29px}}
+:root{--ink:#211d3d;--muted:#77758b;--line:#e9e7f1;--purple:#6c55d9;--purple2:#8e78f0;--bg:#f6f5fb;--white:#fff;--green:#159b75;--red:#d85868}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
+.wrap{max-width:920px;margin:auto;padding:20px 15px 55px}
+header{text-align:center;padding:25px 10px 18px} .brand{font-size:13px;letter-spacing:3px;color:var(--purple);font-weight:900}
+header h1{font-size:clamp(25px,5vw,38px);margin:5px 0;color:#211d3d}header p{color:var(--muted);margin:0;font-size:14px}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;margin:15px 0;box-shadow:0 7px 25px rgba(42,32,90,.045)}
+.card h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.step{display:inline-grid;place-items:center;background:#eeeaff;color:var(--purple);width:30px;height:30px;border-radius:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.field label{display:block;font-size:13px;color:#55536b;margin:0 0 5px;font-weight:700}
+input,select{width:100%;min-width:0;border:1px solid #dedbe9;border-radius:11px;padding:12px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #eeeaff}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.rows{display:grid;gap:9px}.entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(95px,.8fr) 38px;gap:7px;align-items:center}
+.entry input{padding:10px;font-size:13px}.remove{border:0;background:#fff0f1;color:var(--red);border-radius:10px;height:40px;font-size:20px;cursor:pointer}
+.add{border:1px dashed #b9afea;color:var(--purple);background:#faf9ff;border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer;margin-top:10px}
+.total-line{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f7f5ff;padding:10px 12px;border-radius:11px;margin-top:11px;font-size:13px}
+.total-line strong{color:var(--purple)}
+.note{background:#fff9e9;border:1px solid #f4e7bd;padding:10px 12px;border-radius:11px;font-size:12px;color:#74602a;margin-top:10px}
+.result{background:linear-gradient(135deg,#211b48 0%,#5541a9 55%,#8c70e9 100%);color:white;border:0;padding:23px;overflow:hidden;position:relative}
+.result:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#ffffff0c;left:-65px;top:-85px}
+.result h2{justify-content:center;font-size:20px;margin:0 0 2px;position:relative;z-index:1}
+.goal-name{text-align:center;font-size:23px;font-weight:900;margin:0 0 18px;position:relative;z-index:1}
+.main-result{background:#ffffff16;border:1px solid #ffffff35;border-radius:17px;padding:17px;text-align:center;position:relative;z-index:1}
+.main-result small{display:block;color:#e5defe;font-size:13px}.main-result strong{display:block;font-size:clamp(30px,7vw,43px);line-height:1.35;margin:3px 0}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;position:relative;z-index:1}
+.metric{background:#ffffff13;border:1px solid #ffffff25;border-radius:13px;padding:11px}.metric span{display:block;color:#e3def9;font-size:11px}.metric b{font-size:16px;overflow-wrap:anywhere}
+.progress-wrap{margin-top:15px;position:relative;z-index:1}.progress-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+.track{height:10px;background:#ffffff30;border-radius:20px;overflow:hidden}.bar{height:100%;background:#a9f0d8;border-radius:20px;width:0%;transition:width .25s}
+.result-msg{text-align:center;font-size:12px;color:#eee9ff;margin:13px 0 0;position:relative;z-index:1}
+.history-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.primary{border:0;background:var(--purple);color:white;border-radius:11px;padding:11px 16px;font:inherit;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.secondary{border:1px solid #ded9f1;background:white;color:var(--purple);border-radius:9px;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer}
+.history-list{display:grid;gap:8px;margin-top:13px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:10px;border-radius:12px;font-size:13px}
+.history-actions{display:flex;gap:6px;flex-shrink:0}.history-item small{color:var(--muted);display:block}
+.sim-box{background:#f8f6ff;border:1px solid #e7e1ff;padding:15px;border-radius:14px}
+input[type=range]{padding:0;accent-color:var(--purple)}
+.sim-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.sim-results div{background:white;border-radius:11px;padding:10px}.sim-results small{display:block;color:var(--muted);font-size:11px}.sim-results b{font-size:15px}
+.footer{text-align:center;color:#9995aa;font-size:11px;margin:25px 0 0}
+button:active{transform:scale(.99)}
+@media(max-width:560px){.wrap{padding:12px 11px 35px}.card{padding:15px;border-radius:15px}.grid{grid-template-columns:1fr 1fr;gap:9px}.history-form{grid-template-columns:1fr 1fr}.history-form button{grid-column:1/-1}.entry{grid-template-columns:minmax(0,1fr) minmax(85px,.8fr) 34px}.entry input{padding:9px 7px}.result{padding:18px 14px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.result-grid,.sim-results{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="container">
-<header><div class="logo">OBJECTIF X</div><div class="tagline" id="tagline"></div></header>
-<div class="language">
-<button type="button" data-lang="ar" class="active">العربية</button>
-<button type="button" data-lang="fr">Français</button>
-<button type="button" data-lang="en">English</button>
-</div>
+<div class="wrap">
+<header>
+ <div class="brand">OBJECTIF X</div>
+ <h1>خطّط لهدفك بوضوح</h1>
+ <p>نظّم دخلك ومصاريفك، وتابع تقدمك خطوة بخطوة.</p>
+</header>
 
-<section class="section">
-<h2 data-t="countryTitle"></h2><p class="help" data-t="countryHelp"></p>
-<select id="country">
-<option value="MA">🇲🇦 المغرب — MAD</option><option value="SA">🇸🇦 السعودية — SAR</option><option value="AE">🇦🇪 الإمارات — AED</option>
-<option value="FR">🇪🇺 منطقة اليورو — EUR</option><option value="TR">🇹🇷 تركيا — TRY</option><option value="US">🇺🇸 الولايات المتحدة — USD</option>
-<option value="GB">🇬🇧 المملكة المتحدة — GBP</option><option value="CA">🇨🇦 كندا — CAD</option><option value="CH">🇨🇭 سويسرا — CHF</option>
-</select><p class="notice" data-t="currencyNote"></p>
+<section class="card">
+ <h2><span class="step">1</span> إعداداتك</h2>
+ <div class="grid">
+  <div class="field"><label for="country">الدولة</label><select id="country">
+   <option value="MA">المغرب</option><option value="SA">السعودية</option><option value="AE">الإمارات</option><option value="EG">مصر</option><option value="FR">فرنسا</option><option value="US">الولايات المتحدة</option><option value="GB">بريطانيا</option><option value="CA">كندا</option><option value="TR">تركيا</option><option value="OTHER">دولة أخرى</option>
+  </select></div>
+  <div class="field"><label for="currency">العملة</label><input id="currency" value="DH" maxlength="8" /></div>
+  <div class="field"><label for="language">لغة الواجهة</label><select id="language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="tr">Türkçe</option></select></div>
+  <div class="field"><label for="startDate">تاريخ بداية الخطة</label><input type="date" id="startDate"></div>
+ </div>
+ <p class="hint">يمكنك تغيير العملة واللغة يدوياً. العملة هنا للعرض فقط ولا يتم تحويل أسعار الصرف.</p>
 </section>
 
-<section class="section">
-<h2 data-t="goalTitle"></h2><p class="help" data-t="goalHelp"></p>
-<div class="field"><label data-t="goalName"></label><input id="goalName" data-ph="goalPH"></div>
-<div class="grid2">
-<div class="field"><label data-t="goalAmount"></label><input id="goalAmount" type="number" min="0" data-ph="amountPH"></div>
-<div class="field"><label data-t="saved"></label><input id="saved" type="number" min="0" data-ph="amountPH"></div>
-</div>
-<div class="field"><label data-t="startDate"></label><input id="startDate" type="date"></div>
+<section class="card">
+ <h2><span class="step">2</span> الهدف ديالك</h2>
+ <div class="grid">
+  <div class="field"><label for="goalName">شنو هو الهدف اللي بغيتي تحقق؟</label><input id="goalName" placeholder="مثلاً: شراء سيارة" /></div>
+  <div class="field"><label for="target">المبلغ الإجمالي للهدف</label><input id="target" type="number" min="0" step="0.01" placeholder="مثلاً: 120000" /></div>
+  <div class="field"><label for="currentSavings">المدخرات الحالية</label><input id="currentSavings" type="number" min="0" step="0.01" placeholder="0" /></div>
+ </div>
 </section>
 
-<section class="section">
-<h2 data-t="incomeTitle"></h2><p class="help" data-t="incomeHelp"></p>
-<div class="field"><label data-t="salary"></label><input id="salary" type="number" min="0" data-ph="amountPH"></div>
-<label data-t="otherIncome"></label><div id="incomeRows"></div><button class="add" data-add="income" data-t="addIncome"></button>
-<div class="total"><span data-t="totalIncome"></span><strong id="incomeTotal">—</strong></div>
+<section class="card">
+ <h2><span class="step">3</span> الدخل الشهري</h2>
+ <div class="field"><label for="salary">الراتب الأساسي</label><input id="salary" type="number" min="0" step="0.01" placeholder="0" /></div>
+ <div style="margin-top:13px"><label style="font-size:13px;font-weight:bold">مداخيل أخرى</label><div id="incomeRows" class="rows"></div><button class="add" type="button" onclick="addRow('incomeRows','دخل إضافي')">＋ إضافة مصدر دخل</button></div>
 </section>
 
-<section class="section">
-<h2 data-t="expenseTitle"></h2><p class="help" data-t="expenseHelp"></p>
-<div id="monthlyRows"></div><button class="add" data-add="monthly" data-t="addExpense"></button>
-<div class="total"><span data-t="expenseTotal"></span><strong id="expenseTotal">—</strong></div>
+<section class="card">
+ <h2><span class="step">4</span> المصاريف الشهرية</h2>
+ <div id="expenseRows" class="rows"></div>
+ <button class="add" type="button" onclick="addRow('expenseRows','مصروف آخر')">＋ إضافة مصروف</button>
 </section>
 
-<section class="section">
-<h2 data-t="investmentTitle"></h2><p class="help" data-t="investmentHelp"></p>
-<div id="investmentRows"></div><button class="add" data-add="investment" data-t="addInvestment"></button>
-<div class="total"><span data-t="investmentTotal"></span><strong id="investmentTotal">—</strong></div>
+<section class="card">
+ <h2><span class="step">5</span> الاستثمار في مشروع</h2>
+ <p class="hint" style="margin-top:-8px;margin-bottom:12px">سجّل المبلغ اللي كتخصص كل شهر للاستثمار في مشروع أو أكثر.</p>
+ <div id="projectRows" class="rows"></div>
+ <button class="add" type="button" onclick="addRow('projectRows','مشروع جديد')">＋ إضافة مشروع</button>
 </section>
 
-<section class="section">
-<h2 data-t="annualTitle"></h2><p class="help" data-t="annualHelp"></p>
-<div id="annualRows"></div><button class="add" data-add="annual" data-t="addAnnual"></button>
-<div class="total"><span data-t="annualMonthlyTotal"></span><strong id="annualMonthlyTotal">—</strong></div>
-<div class="total"><span data-t="annualTotal"></span><strong id="annualTotal">—</strong></div>
-<p class="notice" data-t="annualNote"></p>
+<section class="card">
+ <h2><span class="step">6</span> المصاريف الاستثنائية السنوية</h2>
+ <p class="hint" style="margin-top:-8px;margin-bottom:12px">حدد المبلغ اللي كتخصص كل شهر لتغطية مصاريفك غير المنتظمة، بحال العيد أو الإصلاحات أو السفر.</p>
+ <div id="exceptionRows" class="rows"></div>
+ <button class="add" type="button" onclick="addRow('exceptionRows','مصروف استثنائي')">＋ إضافة مصروف استثنائي</button>
+ <div class="total-line"><span>مجموع التخصيص الشهري</span><strong id="exceptionMonthly">0 DH</strong></div>
+ <div class="total-line"><span>المجموع السنوي المتوقع</span><strong id="exceptionYearly">0 DH</strong></div>
+ <div class="note">مثال: إلا خصصتي 500 DH كل شهر، غادي تجمعي 6,000 DH فالسنة. المبلغ الشهري كيتخصم من الدخل عند حساب الادخار المتاح.</div>
 </section>
 
-<section class="final-result">
-<div class="result-kicker" data-t="finalKicker"></div><div class="result-goal" id="resultGoal">—</div>
-<div class="result-main-label" data-t="expectedDate"></div><div class="result-date" id="expectedDate">—</div>
-<div class="result-main-label" data-t="leftAmount"></div><div class="result-main" id="resultLeft">—</div>
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-text" id="progressText">0%</div>
-<div class="result-stats">
-<div class="stat"><span data-t="currentSavings"></span><strong id="resultSaved">—</strong></div>
-<div class="stat"><span data-t="monthlySaving"></span><strong id="resultMonthly">—</strong></div>
-<div class="stat"><span data-t="elapsed"></span><strong id="elapsed">—</strong></div>
-<div class="stat"><span data-t="remainingTime"></span><strong id="remainingTime">—</strong></div>
-</div><div class="result-foot" id="resultMessage"></div>
+<section class="card result" id="resultCard">
+ <h2>النتيجة النهائية لتحقيق هدفك</h2>
+ <div class="goal-name" id="resultGoal">هدفك الجديد</div>
+ <div class="main-result"><small>المبلغ المتاح للادخار شهرياً</small><strong id="monthlySaving">0 DH</strong><small id="resultStatus">أدخل المعلومات باش تظهر النتيجة ديالك</small></div>
+ <div class="result-grid">
+  <div class="metric"><span>التاريخ المتوقع لتحقيق الهدف</span><b id="finishDate">—</b></div>
+  <div class="metric"><span>مجموع المدخرات</span><b id="totalSaved">0 DH</b></div>
+  <div class="metric"><span>المبلغ المتبقي</span><b id="remaining">0 DH</b></div>
+  <div class="metric"><span>المدة المتبقية</span><b id="remainingDuration">—</b></div>
+  <div class="metric"><span>المدة منذ بداية الخطة</span><b id="elapsedDuration">—</b></div>
+  <div class="metric"><span>نسبة التقدم</span><b id="progressPercent">0%</b></div>
+ </div>
+ <div class="progress-wrap"><div class="progress-head"><span>تقدمك نحو الهدف</span><b id="progressLabel">0%</b></div><div class="track"><div class="bar" id="progressBar"></div></div></div>
+ <p class="result-msg" id="resultMessage">كل خطوة صغيرة كتقرّبك من هدفك.</p>
 </section>
 
-<section class="section">
-<h2 data-t="trackingTitle"></h2><p class="help" data-t="trackingHelp"></p>
-<div class="track-card"><label data-t="addSaving"></label><input id="monthlyAddition" type="number" min="0" data-ph="amountPH">
-<button class="primary" id="addSavingBtn" data-t="saveMonth"></button><div class="notice" data-t="trackingNote"></div></div>
-<div class="total"><span data-t="totalAdded"></span><strong id="totalAdded">—</strong></div>
-<div id="history"></div>
+<section class="card">
+ <h2><span class="step">7</span> تتبّع الادخار الفعلي</h2>
+ <p class="hint" style="margin-top:-8px;margin-bottom:12px">كل مرة كتدّخر مبلغاً، سجّلو هنا باش يتحدّث التقدم ديالك.</p>
+ <div class="history-form">
+  <div class="field"><label for="saveAmount">المبلغ اللي ادّخرتي</label><input id="saveAmount" type="number" min="0" step="0.01" placeholder="مثلاً: 1000"></div>
+  <div class="field"><label for="saveDate">تاريخ الادخار</label><input id="saveDate" type="date"></div>
+  <button class="primary" type="button" onclick="saveEntry()">＋ تسجيل الادخار</button>
+ </div>
+ <div id="historyList" class="history-list"></div>
+ <p class="hint">يمكنك تعديل أو حذف كل عملية على حدة. بياناتك كتتحفظ فهاد المتصفح وعلى هاد الجهاز.</p>
 </section>
 
-<section class="section">
-<h2 data-t="accelTitle"></h2><p class="help" data-t="accelHelp"></p>
-<div class="simulation"><label data-t="extraLabel"></label><div class="sim-number" id="extraValue">0</div>
-<input id="extraSlider" class="slider" type="range" min="0" max="10000" step="100" value="0">
-<div class="total"><span data-t="newSaving"></span><strong id="newSaving">—</strong></div>
-<div class="total"><span data-t="newDate"></span><strong id="newDate">—</strong></div>
-<div class="total"><span data-t="timeSaved"></span><strong id="timeSaved">—</strong></div></div>
-<p class="notice" data-t="simNote"></p>
+<section class="card">
+ <h2><span class="step">8</span> بغيت توصل لهدفك بسرعة أكثر؟</h2>
+ <p class="hint" style="margin-top:-8px;margin-bottom:12px">جرّب تشوف تأثير دخل إضافي افتراضي على خطتك، بلا ما يتسجل كدخل حقيقي.</p>
+ <div class="sim-box">
+  <div class="field"><label for="extraIncome">الدخل الإضافي الشهري الافتراضي: <strong id="extraLabel">0 DH</strong></label><input type="range" id="extraIncome" min="0" max="10000" step="100" value="0"></div>
+  <div class="sim-results">
+   <div><small>الادخار الشهري الجديد</small><b id="simSaving">0 DH</b></div>
+   <div><small>التاريخ المتوقع الجديد</small><b id="simDate">—</b></div>
+   <div><small>المدة الجديدة</small><b id="simDuration">—</b></div>
+   <div><small>المدة اللي يمكن تربحي</small><b id="timeSaved">—</b></div>
+  </div>
+ </div>
 </section>
-<div class="footer">OBJECTIF X · Plan your future</div>
+<p class="footer">OBJECTIF X · أداة تنظيم وتخطيط شخصي. النتائج تقديرية وتعتمد على المعلومات التي تدخلها.</p>
 </div>
 
 <script>
-const T={
-ar:{
-tag:"خطّط اليوم، وقرّب لهدفك كل شهر",countryTitle:"البلد والعملة",countryHelp:"اختار البلد باش تتحدد العملة المناسبة.",currencyNote:"تغيير العملة يغيّر الرمز والتنسيق فقط، ولا يحوّل المبالغ بسعر الصرف.",
-goalTitle:"1. الهدف ديالك",goalHelp:"شنو بغيتي تحقق؟ وشنو المبلغ اللي محتاج؟",goalName:"اسم الهدف",goalPH:"مثال: منزل، سيارة، سفر، مشروع...",goalAmount:"المبلغ المطلوب",saved:"المدخرات الحالية",startDate:"تاريخ بداية الخطة",
-incomeTitle:"2. الدخل الشهري",incomeHelp:"دخل الراتب وأي مداخيل أخرى كتوصلك كل شهر.",salary:"الراتب الشهري",otherIncome:"مصادر دخل أخرى",addIncome:"+ إضافة مصدر دخل آخر",totalIncome:"مجموع الدخل الشهري",
-expenseTitle:"3. المصاريف الشهرية",expenseHelp:"دخل المصاريف الشهرية، وتقدر تزيد أو تحيد أي خانة.",addExpense:"+ إضافة مصروف آخر",expenseTotal:"مجموع المصاريف الشهرية",
-investmentTitle:"4. الاستثمار في مشروع",investmentHelp:"خصص مبلغاً شهرياً للاستثمار أو التكوين أو مشروعك.",addInvestment:"+ إضافة استثمار",investmentTotal:"مجموع الاستثمار الشهري",
-annualTitle:"5. المصاريف الاستثنائية",annualHelp:"دخل المبلغ الشهري اللي كتخصص لكل مصروف استثنائي.",addAnnual:"+ إضافة مصروف استثنائي",annualMonthlyTotal:"مجموعها الشهري",annualTotal:"المجموع السنوي المتوقع",annualNote:"المجموع السنوي كيتحسب تلقائياً: مجموع المبالغ الشهرية × 12.",
-finalKicker:"خطتك نحو هدفك",expectedDate:"التاريخ المتوقع لتحقيق هدفك",leftAmount:"المبلغ المتبقي",currentSavings:"مدخراتك الحالية",monthlySaving:"المتاح للادخار شهرياً",elapsed:"المدة منذ البداية",remainingTime:"المدة المتبقية",
-trackingTitle:"6. تتبع تقدمك كل شهر",trackingHelp:"كل شهر، سجل المبلغ اللي زدتي فعلياً للمدخرات ديالك.",addSaving:"المبلغ اللي زدتي هاد الشهر",saveMonth:"+ تسجيل الادخار ديال هاد الشهر",trackingNote:"المبلغ المسجل كيتزاد للمدخرات الحالية وكيبقى محفوظ فهاد الجهاز.",totalAdded:"مجموع المبالغ المسجلة",edit:"تعديل",delete:"حذف",saveEdit:"حفظ التعديل",cancel:"إلغاء",date:"التاريخ",emptyHistory:"مازال ما سجلتي حتى ادخار.",confirmDelete:"واش متأكد بغيتي تحذف هاد العملية؟",
-accelTitle:"7. بغيت توصل لهدفك بسرعة أكثر؟",accelHelp:"جرب تشوف تأثير دخل شهري إضافي على موعد تحقيق هدفك. هادي غير محاكاة.",extraLabel:"دخل إضافي شهري افتراضي",newSaving:"الادخار الشهري بعد الزيادة",newDate:"موعد تحقيق الهدف الجديد",timeSaved:"المدة اللي ربحتي",simNote:"الدخل الإضافي هنا افتراضي فقط، وما كيتزادش للدخل الحقيقي أو سجل المدخرات.",
-namePH:"اسم المصدر أو المصروف",amountPH:"المبلغ",remove:"حذف",personal:"مصاريف شخصية",personalEx:"الملابس، الأكل خارج المنزل، التنقل، الهاتف، العناية الشخصية",home:"مصاريف المنزل",homeEx:"المواد الغذائية، الماء، الكهرباء، الإنترنت، الكراء، الغاز",invest:"استثمار",investEx:"معدات، إعلانات، تكوين، أدوات العمل",annual:"مصروف استثنائي",annualEx:"العيد، السفر، إصلاحات، شراء جهاز",
-noGoal:"دخل مبلغ الهدف باش نحسبو الخطة.",noSaving:"ما كاينش مبلغ متاح للادخار شهرياً.",complete:"مبروك! وصلتي لهدفك 🎉",negative:"المصاريف أكثر من الدخل. راجع الميزانية.",start:"دخل معلوماتك باش تكتشف خطتك.",months:"شهر",years:"سنة",monthWord:"شهر",yearWord:"سنة",none:"—",goalDefault:"هدفك المالي",percent:"من الهدف تحقق",savedMessage:"تسجل الادخار بنجاح.",dateRequired:"دخل مبلغ صحيح أكبر من صفر.",noDate:"—",noEstimate:"زيد مبلغ الادخار الشهري باش نحسبو التاريخ.",elapsedZero:"لم تبدأ بعد"
-},
-fr:{
-tag:"Planifiez aujourd'hui, avancez chaque mois vers votre objectif",countryTitle:"Pays et devise",countryHelp:"Choisissez votre pays pour définir la devise.",currencyNote:"Le changement de devise modifie uniquement le symbole et le format, sans conversion des montants.",
-goalTitle:"1. Votre objectif",goalHelp:"Que souhaitez-vous réaliser et de quel montant avez-vous besoin ?",goalName:"Nom de l'objectif",goalPH:"Ex. : maison, voiture, voyage, projet...",goalAmount:"Montant souhaité",saved:"Épargne actuelle",startDate:"Date de début du plan",
-incomeTitle:"2. Revenus mensuels",incomeHelp:"Saisissez votre salaire et vos autres revenus mensuels.",salary:"Salaire mensuel",otherIncome:"Autres sources de revenus",addIncome:"+ Ajouter une source de revenu",totalIncome:"Total des revenus mensuels",
-expenseTitle:"3. Dépenses mensuelles",expenseHelp:"Saisissez vos dépenses. Ajoutez ou supprimez des lignes.",addExpense:"+ Ajouter une dépense",expenseTotal:"Total des dépenses mensuelles",
-investmentTitle:"4. Investissement dans un projet",investmentHelp:"Prévoyez un montant mensuel pour un investissement ou une formation.",addInvestment:"+ Ajouter un investissement",investmentTotal:"Total des investissements mensuels",
-annualTitle:"5. Dépenses exceptionnelles",annualHelp:"Saisissez le montant mensuel prévu pour chaque dépense exceptionnelle.",addAnnual:"+ Ajouter une dépense exceptionnelle",annualMonthlyTotal:"Total mensuel",annualTotal:"Total annuel estimé",annualNote:"Le total annuel est calculé automatiquement : total mensuel × 12.",
-finalKicker:"Votre parcours vers votre objectif",expectedDate:"Date estimée pour atteindre votre objectif",leftAmount:"Montant restant",currentSavings:"Épargne actuelle",monthlySaving:"Montant disponible à épargner par mois",elapsed:"Temps écoulé depuis le début",remainingTime:"Temps restant",
-trackingTitle:"6. Suivez votre progression chaque mois",trackingHelp:"Enregistrez chaque mois le montant réellement ajouté à votre épargne.",addSaving:"Montant ajouté ce mois",saveMonth:"+ Enregistrer l'épargne du mois",trackingNote:"Le montant enregistré est ajouté à votre épargne et conservé sur cet appareil.",totalAdded:"Total des montants enregistrés",edit:"Modifier",delete:"Supprimer",saveEdit:"Enregistrer",cancel:"Annuler",date:"Date",emptyHistory:"Aucune épargne enregistrée pour le moment.",confirmDelete:"Voulez-vous supprimer cette opération ?",
-accelTitle:"7. Atteindre votre objectif plus rapidement ?",accelHelp:"Simulez l'effet d'un revenu mensuel supplémentaire sur la date estimée.",extraLabel:"Revenu mensuel supplémentaire simulé",newSaving:"Épargne mensuelle après ajout",newDate:"Nouvelle date estimée",timeSaved:"Temps gagné",simNote:"Ce revenu est fictif : il n'est ajouté ni aux revenus réels ni à l'historique d'épargne.",
-namePH:"Nom de la source ou de la dépense",amountPH:"Montant",remove:"Supprimer",personal:"Dépenses personnelles",personalEx:"Vêtements, repas à l'extérieur, transport, téléphone, soins",home:"Dépenses du foyer",homeEx:"Courses, eau, électricité, internet, loyer, gaz",invest:"Investissement",investEx:"Matériel, publicité, formation, outils de travail",annual:"Dépense exceptionnelle",annualEx:"Fêtes, voyage, réparations, achat d'un appareil",
-noGoal:"Saisissez le montant de votre objectif.",noSaving:"Aucune épargne mensuelle disponible.",complete:"Félicitations ! Objectif atteint 🎉",negative:"Les dépenses dépassent les revenus. Vérifiez votre budget.",start:"Saisissez vos informations pour découvrir votre plan.",months:"mois",years:"an",monthWord:"mois",yearWord:"ans",none:"—",goalDefault:"Votre objectif",percent:"de l'objectif atteint",savedMessage:"Épargne enregistrée.",dateRequired:"Saisissez un montant supérieur à zéro.",noDate:"—",noEstimate:"Ajoutez une épargne mensuelle pour estimer la date.",elapsedZero:"Pas encore commencé"
-},
-en:{
-tag:"Plan today. Get closer to your goal every month.",countryTitle:"Country and currency",countryHelp:"Choose your country to set the currency.",currencyNote:"Changing currency changes the symbol and format only. It does not convert the amounts.",
-goalTitle:"1. Your goal",goalHelp:"What do you want to achieve, and how much do you need?",goalName:"Goal name",goalPH:"e.g. home, car, travel, project...",goalAmount:"Target amount",saved:"Current savings",startDate:"Plan start date",
-incomeTitle:"2. Monthly income",incomeHelp:"Enter your salary and any other monthly income.",salary:"Monthly salary",otherIncome:"Other income sources",addIncome:"+ Add another income source",totalIncome:"Total monthly income",
-expenseTitle:"3. Monthly expenses",expenseHelp:"Enter your expenses. Add or remove rows as needed.",addExpense:"+ Add another expense",expenseTotal:"Total monthly expenses",
-investmentTitle:"4. Project investment",investmentHelp:"Set aside a monthly amount for an investment or training.",addInvestment:"+ Add investment",investmentTotal:"Total monthly investments",
-annualTitle:"5. Exceptional expenses",annualHelp:"Enter the monthly amount you set aside for each exceptional expense.",addAnnual:"+ Add exceptional expense",annualMonthlyTotal:"Monthly total",annualTotal:"Estimated annual total",annualNote:"The annual total is calculated automatically: monthly total × 12.",
-finalKicker:"Your journey towards your goal",expectedDate:"Estimated date to reach your goal",leftAmount:"Amount remaining",currentSavings:"Your current savings",monthlySaving:"Available to save each month",elapsed:"Time since plan started",remainingTime:"Time remaining",
-trackingTitle:"6. Track your progress every month",trackingHelp:"Each month, record the amount you actually added to your savings.",addSaving:"Amount added this month",saveMonth:"+ Record this month's savings",trackingNote:"Recorded amounts are added to your savings and stored on this device.",totalAdded:"Total recorded savings",edit:"Edit",delete:"Delete",saveEdit:"Save changes",cancel:"Cancel",date:"Date",emptyHistory:"No savings recorded yet.",confirmDelete:"Are you sure you want to delete this entry?",
-accelTitle:"7. Reach your goal faster?",accelHelp:"See how an additional monthly income could change your estimated date. Simulation only.",extraLabel:"Simulated extra monthly income",newSaving:"Monthly savings after increase",newDate:"New estimated date",timeSaved:"Time saved",simNote:"This income is hypothetical only. It is not added to your real income or savings history.",
-namePH:"Source or expense name",amountPH:"Amount",remove:"Remove",personal:"Personal expenses",personalEx:"Clothing, eating out,
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='objectifX_v4';
+const OLD_KEYS=['objectifX_v3','objectifX_v2'];
+let history=[];
+let editingId=null;
+const countryCurrency={MA:'DH',SA:'SAR',AE:'AED',EG:'EGP',FR:'EUR',US:'USD',GB:'GBP',CA:'CAD',TR:'TRY'};
+const countryLanguage={MA:'ar',SA:'ar',AE:'ar',EG:'ar',FR:'fr',US:'en',GB:'en',CA:'en',TR:'tr'};
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function money(n){return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:2})+' '+($('currency').value.trim()||'¤')}
+function num(id){return Math.max(0,Number($(id).value)||0)}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function addRow(container,placeholder='اسم البند',name='',amount=''){
+ const row=document.createElement('div');row.className='entry';row.dataset.id=makeId();
+ const n=document.createElement('input');n.type='text';n.placeholder=placeholder;n.value=name;n.className='row-name';n.setAttribute('aria-label','اسم البند');
+ const a=document.createElement('input');a.type='number';a.min='0';a.step='0.01';a.placeholder='المبلغ الشهري';a.value=amount;a.className='row-amount';a.setAttribute('aria-label','المبلغ الشهري');
+ const b=document.createElement('button');b.type='button';b.className='remove';b.textContent='×';b.title='حذف';b.onclick=()=>{row.remove();update()};
+ [n,a].forEach(x=>x.addEventListener('input',update));row.append(n,a,b);$(container).appendChild(row);return row;
+}
+function rowsData(id){return [...$(id).querySelectorAll('.entry')].map(r=>({name:r.querySelector('.row-name').value,amount:Math.max(0,Number(r.querySelector('.row-amount').value)||0)}))}
+function setRows(id,items,placeholder){$(id).innerHTML='';(items&&items.length?items:[{name:'',amount:''}]).forEach(x=>addRow(id,placeholder,x.name||'',x.amount??''))}
+function sumRows(id){return rowsData(id).reduce((s,x)=>s+x.amount,0)}
+function getTotals(){
+ const income=num('salary')+sumRows('incomeRows');
+ const expenses=sumRows('expenseRows'),projects=sumRows('projectRows'),exceptions=sumRows('exceptionRows');
+ return {income,expenses,projects,exceptions,available:income-expenses-projects-exceptions};
+}
+function parseDate(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addMonths(date,months){
+ const d=new Date(date.getFullYear(),date.getMonth(),1);d.setMonth(d.getMonth()+months);
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+ d.setDate(Math.min(date.getDate(),last));return d;
+}
+function fmtDate(d){
+ if(!d||isNaN(d.getTime()))return '—';
+ const lang=$('language').value==='fr'?'fr-FR':$('language').value==='en'?'en-US':$('language').value==='tr'?'tr-TR':'ar-MA';
+ return new Intl.DateTimeFormat(lang,{year:'numeric',month:'long',day:'numeric'}).format(d);
+}
+function monthsBetween(a,b){
+ if(!a||!b)return 0;
+ let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
+ if(b.getDate()<a.getDate())m--;return Math.max(0,m);
+}
+function durationText(months){
+ if(months===null||!isFinite(months))return '—';
+ if(months<=0)return 'أقل من شهر';
+ const y=Math.floor(months/12),m=months%12;
+ let out=[];if(y)out.push(y+' سنة');if(m)out.push(m+' شهر');return out.join(' و ')||'أقل من شهر';
+}
+function getSaved(){
+ const base=num('currentSavings');
+ const logged=history.reduce((s,x)=>s+Math.max(0,Number(x.amount)||0),0);
+ return base+logged;
+}
+function estimate(saved,monthly,target){
+ const remaining=Math.max(0,target-saved);
+ if(remaining===0)return {date:new Date(),months:0,remaining};
+ if(monthly<=0)return {date:null,months:null,remaining};
+ const months=Math.ceil(remaining/monthly);
+ return {date:addMonths(new Date(),months),months,remaining};
+}
+function update(){
+ const t=getTotals(),target=num('target'),saved=getSaved(),remaining=Math.max(0,target-saved);
+ const valid=target>0;
+ const monthly=t.available;
+ $('exceptionMonthly').textContent=money(t.exceptions);
+ $('exceptionYearly').textContent=money(t.exceptions*12);
+ $('monthlySaving').textContent=money(Math.max(0,monthly));
+ $('resultGoal').textContent=$('goalName').value.trim()||'هدفك الجديد';
+ $('totalSaved').textContent=money(saved);
+ $('remaining').textContent=money(remaining);
+ const pct=valid?Math.min(100,Math.max(0,saved/target*100)):0;
+ $('progressPercent').textContent=pct.toFixed(1)+'%';$('progressLabel').textContent=pct.toFixed(1)+'%';$('progressBar').style.width=pct+'%';
+ const e=estimate(saved,monthly,target);
+ $('finishDate').textContent=valid?(e.date?fmtDate(e.date):'غير محدد'): 'أدخل مبلغ الهدف';
+ $('remainingDuration').textContent=valid?(e.months===null?'غير محددة':durationText(e.months)):'—';
+ const start=parseDate($('startDate').value);
+ $('elapsedDuration').textContent=start?durationText(monthsBetween(start,new Date())):'—';
+ if(!valid){$('resultStatus').textContent='أدخل المبلغ الإجمالي للهدف';$('resultMessage').textContent='ابدأ بإدخال معلوماتك باش نحسبو الخطة.'}
+ else if(remaining===0){$('resultStatus').textContent='مبروك! وصلتي لهدفك 🎉';$('resultMessage').textContent='الهدف تحقق حسب المبالغ المسجلة.'}
+ else if(monthly<=0){$('resultStatus').textContent='الدخل المتاح للادخار غير كافٍ حالياً';$('resultMessage').textContent='راجع المصاريف أو الدخل أو الاستثمار باش يكون عندك مبلغ ادخار موجب.'}
+ else {$('resultStatus').textContent='حساب تقديري حسب المعطيات الحالية';$('resultMessage').textContent='استمر في التتبع، وكلما سجلت ادخاراً سيتحدث تقدمك.'}
+ updateSimulation();
+ saveState();
+}
+function saveEntry(){
+ const amount=Math.max(0,Number($('saveAmount').value)||0),date=$('saveDate').value||todayISO();
+ if(amount<=0){alert('دخل مبلغ صحيح أكبر من صفر.');return}
+ history.push({id:makeId(),amount,date});$('saveAmount').value='';renderHistory();update();
+}
+function renderHistory(){
+ const box=$('historyList');box.innerHTML='';
+ if(!history.length){box.innerHTML='<p class="hint">مازال ما سجلتي حتى عملية ادخار.</p>';return}
+ [...history].sort((a,b)=>b.date.localeCompare(a.date)).forEach(item=>{
+  const row=document.createElement('div');row.className='history-item';
+  const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=money(item.amount);
+  const small=document.createElement('small');small.textContent=fmtDate(parseDate(item.date));info.append(strong,small);
+  const actions=document.createElement('div');actions.className='history-actions';
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='تعديل';edit.onclick=()=>editEntry(item.id);
+  const del=document.createElement('button');del.className='secondary';del.textContent='حذف';del.onclick=()=>deleteEntry(item.id);
+  actions.append(edit,del);row.append(info,actions);box.append(row);
+ });
+}
+function editEntry(id){
+ const item=history.find(x=>x.id===id);if(!item)return;
+ const a=prompt('عدّل مبلغ الادخار:',item.amount);if(a===null)return;
+ const amount=Number(a);if(!isFinite(amount)||amount<0){alert('المبلغ غير صحيح.');return}
+ const d=prompt('عدّل التاريخ بصيغة YYYY-MM-DD:',item.date);if(d===null)return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){alert('صيغة التاريخ غير صحيحة.');return}
+ item.amount=amount;item.date=d;renderHistory();update();
+}
+function deleteEntry(id){if(!confirm('واش متأكد بغيتي تحذف هاد العملية فقط؟'))return;history=history.filter(x=>x.id!==id);renderHistory();update()}
+function updateSimulation(){
+ const extra=Number($('extraIncome').value)||0,t=getTotals(),target=num('target'),saved=getSaved();
+ const monthly=Math.max(0,t.available)+extra;
+ $('extraLabel').textContent=money(extra);$('simSaving').textContent=money(monthly);
+ if(target<=0){$('simDate').textContent='—';$('simDuration').textContent='—';$('timeSaved').textContent='—';return}
+ const base=estimate(saved,Math.max(0,t.available),target),sim=estimate(saved,monthly,target);
+ $('simDate').textContent=sim.date?fmtDate(sim.date):'غير محدد';
+ $('simDuration').textContent=sim.months===null?'غير محددة':durationText(sim.months);
+ if(base.months===null&&sim.months!==null)$('timeSaved').textContent='خطة ممكنة بالدخل الإضافي';
+ else if(base.months===null||sim.months===null)$('timeSaved').textContent='—';
+ else $('timeSaved').textContent=durationText(Math.max(0,base.months-sim.months));
+}
+function saveState(){
+ const state={country:$('country').value,currency:$('currency').value,language:$('language').value,startDate:$('startDate').value,goalName:$('goalName').value,target:$('target').value,currentSavings:$('currentSavings').value,salary:$('salary').value,incomeRows:rowsData('incomeRows'),expenseRows:rowsData('expenseRows'),projectRows:rowsData('projectRows'),exceptionRows:rowsData('exceptionRows'),history};
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}
+}
+function loadState(){
+ let raw=localStorage.getItem(STORAGE_KEY),old=false;
+ if(!raw){for(const key of OLD_KEYS){raw=localStorage.getItem(key);if(raw){old=true;break}}}
+ if(!raw)return false;
+ try{
+  const s=JSON.parse(raw);
+  ['country','currency','language','startDate','goalName','target','currentSavings','salary'].forEach(k=>{if(s[k]!==undefined)$(k).value=s[k]});
+  setRows('incomeRows',s.incomeRows||s.incomes,'دخل إضافي');
+  setRows('expenseRows',s.expenseRows||s.expenses,'مصروف آخر');
+  setRows('projectRows',s.projectRows||s.projects,'مشروع جديد');
+  let ex=s.exceptionRows||s.annualRows||s.exceptions||[];
+  if(old&&s.annualRows&&!s.exceptionRows){ex=ex.map(x=>({...x,amount:(Number(x.amount)||0)/12}))}
+  setRows('exceptionRows',ex,'مصروف استثنائي');
+  history=Array.isArray(s.history)?s.history:[];
+  if(old)localStorage.setItem(STORAGE_KEY,JSON.stringify({...s,exceptionRows:ex,history}));
+  return true;
+ }catch(e){return false}
+}
+function countryChanged(){
+ const c=$('country').value;
+ if(c!=='OTHER'){$('currency').value=countryCurrency[c]||'¤';$('language').value=countryLanguage[c]||'ar'}
+ update();
+}
+function init(){
+ $('startDate').value=todayISO();$('saveDate').value=todayISO();
+ setRows('incomeRows',[{name:'',amount:''}],'دخل إضافي');
+ setRows('expenseRows',[{name:'مصاريف المنزل',amount:''},{name:'المصاريف الشخصية',amount:''}],'مصروف آخر');
+ setRows('projectRows',[{name:'',amount:''}],'مشروع جديد');
+ setRows('exceptionRows',[{name:'',amount:''}],'مصروف استثنائي');
+ const loaded=loadState();
+ if(!loaded)countryChanged();
+ renderHistory();
+ document.querySelectorAll('input:not([type=range]),select').forEach(el=>el.addEventListener('input',update));
+ $('country').addEventListener('change',countryChanged);
+ $('extraIncome').addEventListener('input',updateSimulation);
+ update();
+}
+init();
+</script>
+</body>
+</html>
